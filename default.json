@@ -2,12 +2,17 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:best-practices",
-    ":disableDependencyDashboard"
+    ":enablePreCommit"
   ],
   "timezone": "Europe/Paris",
   "schedule": [
-    "every 2 weeks on the first day of the week"
+    "* 6-11 1-7,15-21 * 1"
   ],
+  "lockFileMaintenance": {
+    "schedule": [
+      "* 6-11 1-7,15-21 * 1"
+    ]
+  },
   "packageRules": [
     {
       "groupName": "Pre-commit Updates",
@@ -22,8 +27,5 @@
       ],
       "automerge": true
     }
-  ],
-  "pre-commit": {
-    "enabled": true
-  }
+  ]
 }
